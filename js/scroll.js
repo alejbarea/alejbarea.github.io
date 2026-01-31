@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function() {
     var publicationsDiv = document.getElementById("publications");
 	var experienceButton = document.getElementById("experience-button");
 	var experienceDiv = document.getElementById("experience");
+	var teachingButton = document.getElementById("teaching-button");
+	var teachingDiv = document.getElementById("teaching");
 	var projectsButton = document.getElementById("projects-button");
 	var projectsDiv = document.getElementById("projects");
     var certsButton = document.getElementById("certs-button");
@@ -15,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	var hobbiesDiv = document.getElementById("hobbies");
     var contactButton = document.getElementById("contact-button");
 	var contactDiv = document.getElementById("contact");
-	const buttonList = [homeButton, educationButton,experienceButton,projectsButton,certsButton,hobbiesButton,contactButton,publicationsButton];
+	const buttonList = [homeButton, educationButton,experienceButton,teachingButton,projectsButton,certsButton,hobbiesButton,contactButton,publicationsButton];
     homeButton.addEventListener("click", function() {
         homeDiv.scrollIntoView({ behavior: "smooth" });
     });
@@ -30,6 +32,10 @@ document.addEventListener("DOMContentLoaded", function() {
 	
 	experienceButton.addEventListener("click", function() {
         experienceDiv.scrollIntoView({ behavior: "smooth" });
+    });
+
+	teachingButton.addEventListener("click", function() {
+        teachingDiv.scrollIntoView({ behavior: "smooth" });
     });
 	
 	projectsButton.addEventListener("click", function() {
