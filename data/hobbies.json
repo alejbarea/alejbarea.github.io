@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Books",
+    "img": "img/goodreads.png",
+    "alt": "Goodreads logo",
+    "desc": "Visit my Goodreads profile (I have to update it).",
+    "url": "https://www.goodreads.com/user/show/162968204-alejandro-barea-moreno",
+    "linkLabel": "My Goodreads"
+  },
+  {
+    "title": "AIDA Books & More",
+    "img": "img/aida.png",
+    "alt": "AIDA Books & More logo",
+    "desc": "If you are ever in Spain, visit AIDA Books & More — an NGO which sells old books.",
+    "url": "https://aidabooks.org/",
+    "linkLabel": "aidabooks.org"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "org": "Sopra Steria",
+    "logo": "img/sopra.png",
+    "date": "12/2024 — 7/2025",
+    "points": [
+      "Assisting different clients in regards to the implementation of mainframe applications and DB2 databases. I worked with the COBOL language as well as JCL and SQL."
+    ]
+  },
+  {
+    "org": "École Normale Supérieure",
+    "logo": "img/ens.png",
+    "date": "3/2024 — 9/2024",
+    "points": [
+      "Worked with the Group of Data Modeling, Computational Biology and Predictive Medicine, Applied Mathematics directed by Dr. David Holcman at the IBENS (Institut de Biologie de l'École Normale Supérieure). There, I obtained numerical and analytical solutions for the Poisson–Nernst–Planck PDE system using COMSOL and techniques of asymptotic calculation. I also developed a basic ODE model for the ion flux at the mitochondrial inner membrane."
+    ]
+  }
+]

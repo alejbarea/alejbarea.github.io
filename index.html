@@ -7,8 +7,9 @@
   <title>Alejandro Barea Moreno — Mathematician</title>
   <meta name="description" content="Alejandro Barea Moreno — mathematician and physicist working on mathematical biology. PhD student at the University of Vienna.">
 
-  <!-- Security: only allow resources from this site itself (no third-party scripts/styles). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+  <!-- Security: only allow resources from this site itself (no third-party scripts/styles).
+       connect-src 'self' lets main.js fetch the per-section JSON files in data/. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
 
@@ -26,9 +27,15 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- theme.js must load early (not deferred) so the dark theme applies before first paint -->
   <script src="js/theme.js"></script>
+  <!-- render.js (shared section renderer) must load before main.js uses it -->
+  <script src="js/render.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
+
+  <!-- Decorative chemotaxis background: amoeboid cells crawling toward the
+       pointer. Painted by js/main.js; skipped under reduced-motion. -->
+  <canvas id="cell-bg" aria-hidden="true"></canvas>
 
   <!-- Inline SVG icon sprite. Icons are referenced below with <use href="#icon-name">. -->
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -71,30 +78,31 @@
     </nav>
   </header>
 
+  <!-- ═══════════════════════════════════════════════════════════════════
+       Section content is loaded from the per-section JSON files in data/
+       by js/main.js. To update the site, edit those files — not this markup.
+       Each section below is an empty container that gets filled at load.
+       ═══════════════════════════════════════════════════════════════════ -->
   <main id="main">
 
-    <!-- ════════════════════════ HERO ════════════════════════ -->
+    <!-- ════════════════════════ HERO ════════════════════════ (data/profile.json) -->
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">Mathematician &amp; Physicist · Mathematical Biology</p>
-          <h1>Alejandro Barea&nbsp;Moreno</h1>
-          <p class="hero-role">PhD Student at the University of Vienna</p>
-          <p class="hero-bio">
-            I'm Alejandro, a mathematician and physicist from Spain. I specialize in
-            mathematical biology and have worked with computational and mathematical
-            models applied to medicine. Currently I am a PhD student at
-            <a href="https://sites.google.com/view/saramerinoaceituno/herd" target="_blank" rel="noopener noreferrer">Sara Merino Aceituno's group</a>
-            at the University of Vienna. I hope you enjoy your stay!
-          </p>
+          <p class="eyebrow" data-profile="eyebrow"></p>
+          <h1 data-profile="name"></h1>
+          <p class="hero-role" data-profile="role"></p>
+          <p class="hero-statement" data-profile="statement"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+          <ul class="hero-tags" id="hero-tags"></ul>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="uploads/CV_AlejandroBareaMoreno.pdf" download>
+            <a class="btn btn-primary" id="cta-cv" href="#" download>
               <svg width="18" height="18"><use href="#icon-download"/></svg> Download CV
             </a>
-            <a class="btn btn-ghost" href="https://github.com/alejbarea" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" id="cta-github" href="#" target="_blank" rel="noopener noreferrer">
               <svg width="18" height="18"><use href="#icon-github"/></svg> GitHub
             </a>
-            <a class="btn btn-ghost" href="mailto:alexbarea2@gmail.com">
+            <a class="btn btn-ghost" id="cta-email" href="#">
               <svg width="18" height="18"><use href="#icon-mail"/></svg> Email
             </a>
           </div>
@@ -105,250 +113,63 @@
       </div>
     </section>
 
-    <!-- ════════════════════════ EDUCATION ════════════════════════
-         To add an entry: copy one <article class="entry"> block and edit it.
-         The logo sits in a white chip so it works in dark mode too.      -->
+    <!-- ════════════════════════ EDUCATION ════════════════════════ (data/education.json) -->
     <section class="section" id="education">
       <div class="container">
         <h2 class="section-title"><span class="section-num">01</span>Education</h2>
-
-        <article class="entry">
-          <div class="entry-logo"><img src="img/wuni.png" alt="University of Vienna logo" loading="lazy"></div>
-          <div class="entry-body">
-            <div class="entry-head">
-              <h3>Universität Wien</h3>
-              <span class="entry-date">9/2025 — Present</span>
-            </div>
-            <p>PhD student in Mathematics working on mathematical models in biology under the supervision of Sara Merino Aceituno.</p>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-logo"><img src="img/us.png" alt="Universidad de Sevilla logo" loading="lazy"></div>
-          <div class="entry-body">
-            <div class="entry-head">
-              <h3>Universidad de Sevilla</h3>
-              <span class="entry-date">2018 — 2023</span>
-            </div>
-            <ul>
-              <li>Double degree in Physics and Mathematics, 2018–2023.</li>
-              <li>Collaboration grant with the department of Numerical Analysis and Differential Equations, 2022–2023.</li>
-              <li>Doctoral course: Applications of the structural stability framework to study community ecology, 2022.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-logo"><img src="img/su.png" alt="Sorbonne Université logo" loading="lazy"></div>
-          <div class="entry-body">
-            <div class="entry-head">
-              <h3>Sorbonne Université</h3>
-              <span class="entry-date">2021 — 2024</span>
-            </div>
-            <ul>
-              <li>ERASMUS+ Programme, 2021–2022.</li>
-              <li>M2 Mathématiques et applications: Mathématiques de la modélisation. Parcours MBIO, 2023–2024.</li>
-            </ul>
-          </div>
-        </article>
+        <div data-entries="education"></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ EXPERIENCE ════════════════════════ -->
+    <!-- ════════════════════════ EXPERIENCE ════════════════════════ (data/experience.json) -->
     <section class="section section-alt" id="experience">
       <div class="container">
         <h2 class="section-title"><span class="section-num">02</span>Experience</h2>
-
-        <article class="entry">
-          <div class="entry-logo"><img src="img/sopra.png" alt="Sopra Steria logo" loading="lazy"></div>
-          <div class="entry-body">
-            <div class="entry-head">
-              <h3>Sopra Steria</h3>
-              <span class="entry-date">12/2024 — 7/2025</span>
-            </div>
-            <p>Assisting different clients in regards to the implementation of mainframe applications and DB2 databases. I worked with the COBOL language as well as JCL and SQL.</p>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-logo"><img src="img/ens.png" alt="École Normale Supérieure logo" loading="lazy"></div>
-          <div class="entry-body">
-            <div class="entry-head">
-              <h3>École Normale Supérieure</h3>
-              <span class="entry-date">3/2024 — 9/2024</span>
-            </div>
-            <p>Worked with the Group of Data Modeling, Computational Biology and Predictive Medicine, Applied Mathematics directed by Dr. David Holcman at the IBENS (Institut de Biologie de l'École Normale Supérieure). There, I obtained numerical and analytical solutions for the Poisson–Nernst–Planck PDE system using COMSOL and techniques of asymptotic calculation. I also developed a basic ODE model for the ion flux at the mitochondrial inner membrane.</p>
-          </div>
-        </article>
+        <div data-entries="experience"></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ TEACHING ════════════════════════ -->
+    <!-- ════════════════════════ TEACHING ════════════════════════ (data/teaching.json) -->
     <section class="section" id="teaching">
       <div class="container">
         <h2 class="section-title"><span class="section-num">03</span>Teaching</h2>
-
-        <article class="entry">
-          <div class="entry-logo"><img src="img/wuni.png" alt="University of Vienna logo" loading="lazy"></div>
-          <div class="entry-body">
-            <div class="entry-head">
-              <h3>University of Vienna</h3>
-            </div>
-            <ul>
-              <li>PS Algorithms and Data Structures (2026S).</li>
-              <li>Mathematical Foundations of Data Science.</li>
-            </ul>
-          </div>
-        </article>
+        <div class="teach-list" data-teaching></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ PUBLICATIONS ════════════════════════
-         To add a paper: copy one <article class="publication"> block.   -->
+    <!-- ════════════════════════ PUBLICATIONS ════════════════════════ (data/publications.json)
+         Add journal articles under "articles", talks and posters under "talks". -->
     <section class="section section-alt" id="publications">
       <div class="container">
         <h2 class="section-title"><span class="section-num">04</span>Publications</h2>
         <h3 class="subheading">Journal Articles</h3>
-
-        <article class="publication">
-          <p class="pub-citation">
-            Paquin-Lefebvre F, <strong>Barea Moreno A</strong>, Holcman D.
-            <span class="pub-title">Voltage Laws in Nanodomains Revealed by Asymptotics and Simulations of Electro-Diffusion Equations.</span>
-          </p>
-          <div class="pub-links">
-            <a class="pill" href="https://arxiv.org/abs/2412.20570" target="_blank" rel="noopener noreferrer">arXiv <svg width="12" height="12"><use href="#icon-external"/></svg></a>
-            <a class="pill" href="https://epubs.siam.org/doi/10.1137/25M1725553" target="_blank" rel="noopener noreferrer">SIAM <svg width="12" height="12"><use href="#icon-external"/></svg></a>
-          </div>
-        </article>
+        <div data-articles></div>
+        <h3 class="subheading subheading-2">Talks &amp; Posters</h3>
+        <div data-talks></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ PROJECTS ════════════════════════
-         To add a project: copy one <article class="card"> block.
-         Images are cropped to a 3:2 box, any size works.          -->
+    <!-- ════════════════════════ PROJECTS ════════════════════════ (data/projects.json) -->
     <section class="section" id="projects">
       <div class="container">
         <h2 class="section-title"><span class="section-num">05</span>Projects</h2>
-        <div class="card-grid">
-
-          <article class="card">
-            <img src="img/ValheimMod.png" alt="Screenshot of the Valheim mod for Minecraft" loading="lazy">
-            <div class="card-body">
-              <h3>Minecraft's Valheim Mod</h3>
-              <p>Some of Valheim's features included in Minecraft via Forge modding.</p>
-              <a class="card-link" href="https://github.com/alejbarea/ValheimMod" target="_blank" rel="noopener noreferrer">See more <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="img/metroparis.png" alt="Map of the Paris metro" loading="lazy">
-            <div class="card-body">
-              <h3>Paris Underground</h3>
-              <p>Use of Dijkstra's algorithm in modelling Paris' underground routes.</p>
-              <a class="card-link" href="https://github.com/alejbarea/DijkstraMU4MA016" target="_blank" rel="noopener noreferrer">See more <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="img/tfgneuro.png" alt="Figure from the neuroscience bachelor thesis" loading="lazy">
-            <div class="card-body">
-              <h3>ODE and PDE Models in Neuroscience</h3>
-              <p>Bachelor thesis: analysis and simulation of some ODE and PDE models used in neuroscience, in collaboration with the department of EDAN at Universidad de Sevilla.</p>
-              <a class="card-link" href="uploads/TFG_neuroscience.pdf" target="_blank" rel="noopener noreferrer">Read the thesis <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="img/webBien.jpg" alt="Illustration of a spider web" loading="lazy">
-            <div class="card-body">
-              <h3>Sitemap Scraper</h3>
-              <p>Customizable web scraping tool using Python's library BeautifulSoup.</p>
-              <!-- No public repository yet — add a link here when it is published:
-              <a class="card-link" href="REPO-URL" target="_blank" rel="noopener noreferrer">See more</a> -->
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="img/tetrisBien.jpg" alt="Tetris-like blocks" loading="lazy">
-            <div class="card-body">
-              <h3>Classic Games with pygame</h3>
-              <p>Some classic games remade using Python's library pygame.</p>
-              <a class="card-link" href="https://github.com/alejbarea/classicGamesWithPygame" target="_blank" rel="noopener noreferrer">See more <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="img/coffee.jpg" alt="Coffee cup with stains" loading="lazy">
-            <div class="card-body">
-              <h3>Stain Detector</h3>
-              <p>A project focused on detecting stains using image processing techniques.</p>
-              <a class="card-link" href="https://github.com/alejbarea/Machine-Learning-Manchas" target="_blank" rel="noopener noreferrer">See more <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-        </div>
+        <div class="card-grid" data-cards="projects"></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ CERTIFICATIONS ════════════════════════ -->
+    <!-- ════════════════════════ CERTIFICATIONS ════════════════════════ (data/certifications.json) -->
     <section class="section section-alt" id="certifications">
       <div class="container">
         <h2 class="section-title"><span class="section-num">06</span>Certifications</h2>
-        <div class="cert-grid">
-
-          <article class="cert">
-            <img src="img/cambridge.jpeg" alt="Cambridge English logo" loading="lazy">
-            <h3>Cambridge Certificate in Advanced English — C1</h3>
-            <p class="cert-date">June 2016</p>
-          </article>
-
-          <article class="cert">
-            <img src="img/delf.jpg" alt="DELF diploma logo" loading="lazy">
-            <h3>Diplôme d'études en langue française — DELF B2</h3>
-            <p class="cert-date">January 2017</p>
-          </article>
-
-          <article class="cert">
-            <img src="img/goethe.png" alt="Goethe-Institut logo" loading="lazy">
-            <h3>Goethe-Zertifikat — B1</h3>
-            <p class="cert-date">October 2022</p>
-          </article>
-
-          <article class="cert">
-            <img src="img/dgt.jpg" alt="Spanish DGT logo" loading="lazy">
-            <h3>Permiso de Conducción B (Driving License)</h3>
-            <p class="cert-date">December 2023</p>
-          </article>
-
-        </div>
+        <div class="cert-grid" data-certs></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ HOBBIES ════════════════════════ -->
+    <!-- ════════════════════════ HOBBIES ════════════════════════ (data/hobbies.json) -->
     <section class="section" id="hobbies">
       <div class="container">
         <h2 class="section-title"><span class="section-num">07</span>Hobbies</h2>
-        <div class="card-grid card-grid-2">
-
-          <article class="card">
-            <img src="img/goodreads.png" alt="Goodreads logo" loading="lazy">
-            <div class="card-body">
-              <h3>Books</h3>
-              <p>Visit my Goodreads profile (I have to update it).</p>
-              <a class="card-link" href="https://www.goodreads.com/user/show/162968204-alejandro-barea-moreno" target="_blank" rel="noopener noreferrer">My Goodreads <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="img/aida.png" alt="AIDA Books & More logo" loading="lazy">
-            <div class="card-body">
-              <h3>AIDA Books &amp; More</h3>
-              <p>If you are ever in Spain, visit AIDA Books &amp; More — an NGO which sells old books.</p>
-              <a class="card-link" href="https://aidabooks.org/" target="_blank" rel="noopener noreferrer">aidabooks.org <svg width="13" height="13"><use href="#icon-external"/></svg></a>
-            </div>
-          </article>
-
-        </div>
+        <div class="card-grid card-grid-2" data-cards="hobbies"></div>
       </div>
     </section>
 
@@ -358,13 +179,8 @@
   <footer class="site-footer" id="contact">
     <div class="container">
       <h2 class="section-title"><span class="section-num">08</span>Contact</h2>
-      <ul class="contact-list">
-        <li><svg width="18" height="18"><use href="#icon-phone"/></svg><a href="tel:+34601116749">(+34) 601 116 749</a></li>
-        <li><svg width="18" height="18"><use href="#icon-mail"/></svg><a href="mailto:alexbarea2@gmail.com">alexbarea2@gmail.com</a></li>
-        <li><svg width="18" height="18"><use href="#icon-pin"/></svg>Jerez de la Frontera, Cádiz, Spain</li>
-        <li><svg width="18" height="18"><use href="#icon-github"/></svg><a href="https://github.com/alejbarea" target="_blank" rel="noopener noreferrer">@alejbarea</a></li>
-      </ul>
-      <p class="colophon">© <span id="year">2026</span> Alejandro Barea Moreno · Plain HTML &amp; CSS, no trackers.</p>
+      <ul class="contact-list" id="contact-list"></ul>
+      <p class="colophon">© <span id="year">2026</span> <span data-profile="name">Alejandro Barea Moreno</span> · Plain HTML &amp; CSS, no trackers.</p>
     </div>
   </footer>
 

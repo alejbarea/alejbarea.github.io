@@ -5,19 +5,19 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Palette — warm paper + terracotta red (matches the portrait & favicon) */
-  --bg: #faf7f2;
-  --bg-alt: #f3eee6;
+  /* Palette — cool scientific teal (matches the chemotaxis background) */
+  --bg: #f6f8f9;
+  --bg-alt: #ecf1f3;
   --surface: #ffffff;
-  --ink: #22242c;
-  --muted: #6b6f7c;
-  --accent: #b03a2e;
-  --accent-strong: #8f2d23;
-  --accent-soft: rgba(176, 58, 46, 0.08);
-  --line: #e4ddd1;
+  --ink: #161d23;
+  --muted: #5a6771;
+  --accent: #176f86;
+  --accent-strong: #10566a;
+  --accent-soft: rgba(23, 111, 134, 0.09);
+  --line: #dce3e7;
   --chip-bg: #ffffff;
-  --shadow: 0 1px 2px rgba(34, 36, 44, 0.05), 0 8px 24px rgba(34, 36, 44, 0.07);
-  --shadow-lift: 0 2px 4px rgba(34, 36, 44, 0.06), 0 16px 40px rgba(34, 36, 44, 0.12);
+  --shadow: 0 1px 2px rgba(20, 32, 40, 0.05), 0 8px 24px rgba(20, 32, 40, 0.06);
+  --shadow-lift: 0 2px 4px rgba(20, 32, 40, 0.07), 0 16px 40px rgba(20, 32, 40, 0.12);
 
   /* Type */
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -30,16 +30,16 @@
 }
 
 [data-theme="dark"] {
-  --bg: #15161c;
-  --bg-alt: #1a1c24;
-  --surface: #20222c;
-  --ink: #e9e6df;
-  --muted: #9aa0ae;
-  --accent: #e07a6a;
-  --accent-strong: #eb9384;
-  --accent-soft: rgba(224, 122, 106, 0.12);
-  --line: #32343f;
-  --chip-bg: #f2efe9;
+  --bg: #0d1317;
+  --bg-alt: #111a1f;
+  --surface: #162026;
+  --ink: #e5ecef;
+  --muted: #93a3ad;
+  --accent: #61c3d1;
+  --accent-strong: #8bd8e2;
+  --accent-soft: rgba(97, 195, 209, 0.13);
+  --line: #24313a;
+  --chip-bg: #eef3f5;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.5);
 
@@ -87,6 +87,24 @@ li { margin-bottom: 0.35rem; }
 
 svg { fill: currentColor; flex-shrink: 0; }
 
+/* ── Chemotaxis background ─────────────────────────────────────────
+   A full-page canvas of amoeboid cells crawling up a gradient toward
+   the pointer. Painted behind everything; the translucent section and
+   card backgrounds below let it show through. Purely decorative —
+   drawn by js/main.js, and skipped entirely under reduced-motion. */
+#cell-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Content sits above the canvas. */
+.site-header { z-index: 50; }
+main, .site-footer { position: relative; z-index: 1; }
+
 .skip-link {
   position: absolute;
   left: -999px;
@@ -111,7 +129,7 @@ svg { fill: currentColor; flex-shrink: 0; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -220,7 +238,40 @@ svg { fill: currentColor; flex-shrink: 0; }
   margin: 0 0 1.4rem;
 }
 
-.hero-bio { max-width: 34rem; margin: 0 0 2rem; }
+/* Research statement — a pulled-out serif line to the left of a rule */
+.hero-statement {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  max-width: 34rem;
+  margin: 0 0 1.4rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 1.1rem;
+  text-wrap: pretty;
+}
+
+.hero-bio { max-width: 34rem; margin: 0 0 1.5rem; color: var(--muted); text-wrap: pretty; }
+
+/* Interest chips under the bio */
+.hero-tags {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.hero-tags li {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
@@ -243,7 +294,9 @@ svg { fill: currentColor; flex-shrink: 0; }
   box-shadow: var(--shadow);
 }
 .btn-primary:hover { background: var(--accent-strong); color: #fff; box-shadow: var(--shadow-lift); }
-[data-theme="dark"] .btn-primary { color: #1c1c22; }
+/* In dark mode the accent is a bright teal, so use dark text for contrast. */
+[data-theme="dark"] .btn-primary { color: #0d1317; }
+[data-theme="dark"] .btn-primary:hover { color: #0d1317; }
 
 .btn-ghost {
   border: 1px solid var(--line);
@@ -271,7 +324,7 @@ svg { fill: currentColor; flex-shrink: 0; }
 
 /* ── Sections ─────────────────────────────────────────────────── */
 .section { padding: 4.5rem 0; }
-.section-alt { background: var(--bg-alt); }
+.section-alt { background: color-mix(in srgb, var(--bg-alt) 82%, transparent); }
 
 .site-footer, .section { border-top: 1px solid var(--line); }
 
@@ -301,13 +354,15 @@ svg { fill: currentColor; flex-shrink: 0; }
   margin-bottom: 1.4rem;
 }
 
+.subheading-2 { margin-top: 2.5rem; }
+
 /* ── Entries (education / experience / teaching) ──────────────── */
 .entry {
   display: grid;
   grid-template-columns: 7rem 1fr;
   gap: 1.75rem;
   padding: 1.75rem;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -352,7 +407,7 @@ svg { fill: currentColor; flex-shrink: 0; }
 
 /* ── Publications ─────────────────────────────────────────────── */
 .publication {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
   border-radius: var(--radius);
@@ -382,6 +437,85 @@ svg { fill: currentColor; flex-shrink: 0; }
 }
 .pill:hover { border-color: var(--accent); background: var(--accent-soft); }
 
+.pub-venue { font-size: 0.9rem; color: var(--muted); }
+
+/* Empty-state note (e.g. no talks listed yet) */
+.empty-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.5rem;
+}
+.empty-note code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
+
+/* Talks & posters */
+.talk {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.75rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.talk-title { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.08rem; }
+.talk-meta { margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.talk-date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── Teaching (compact rows) ──────────────────────────────────── */
+.teach-list { display: grid; gap: 0.75rem; }
+
+.teach-row {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.5rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.teach-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--chip-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.3rem;
+  height: 2.75rem;
+}
+.teach-logo img { max-height: 100%; object-fit: contain; }
+
+.teach-course { font-size: 1.15rem; margin: 0 0 0.15rem; }
+.teach-meta { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+.teach-term {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 /* ── Cards (projects / hobbies) ───────────────────────────────── */
 .card-grid {
   display: grid;
@@ -394,7 +528,7 @@ svg { fill: currentColor; flex-shrink: 0; }
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -427,6 +561,27 @@ svg { fill: currentColor; flex-shrink: 0; }
 }
 .card-link:hover { text-decoration: underline; }
 
+/* Project tech tags */
+.card-tags {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.card-tags li {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg-alt);
+  border-radius: 6px;
+  padding: 0.12rem 0.5rem;
+}
+
 /* ── Certifications ───────────────────────────────────────────── */
 .cert-grid {
   display: grid;
@@ -435,7 +590,7 @@ svg { fill: currentColor; flex-shrink: 0; }
 }
 
 .cert {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -457,7 +612,7 @@ svg { fill: currentColor; flex-shrink: 0; }
 
 /* ── Footer / contact ─────────────────────────────────────────── */
 .site-footer {
-  background: var(--bg-alt);
+  background: color-mix(in srgb, var(--bg-alt) 82%, transparent);
   padding: 4rem 0 2.5rem;
 }
 

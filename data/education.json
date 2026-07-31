@@ -1,0 +1,29 @@
+[
+  {
+    "org": "Universität Wien",
+    "logo": "img/wuni.png",
+    "date": "9/2025 — Present",
+    "points": [
+      "PhD student in Mathematics working on mathematical models in biology under the supervision of Sara Merino Aceituno."
+    ]
+  },
+  {
+    "org": "Universidad de Sevilla",
+    "logo": "img/us.png",
+    "date": "2018 — 2023",
+    "points": [
+      "Double degree in Physics and Mathematics, 2018–2023.",
+      "Collaboration grant with the department of Numerical Analysis and Differential Equations, 2022–2023.",
+      "Doctoral course: Applications of the structural stability framework to study community ecology, 2022."
+    ]
+  },
+  {
+    "org": "Sorbonne Université",
+    "logo": "img/su.png",
+    "date": "2021 — 2024",
+    "points": [
+      "ERASMUS+ Programme, 2021–2022.",
+      "M2 Mathématiques et applications: Mathématiques de la modélisation. Parcours MBIO, 2023–2024."
+    ]
+  }
+]

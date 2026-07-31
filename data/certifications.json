@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Cambridge Certificate in Advanced English — C1",
+    "img": "img/cambridge.jpeg",
+    "alt": "Cambridge English logo",
+    "date": "June 2016"
+  },
+  {
+    "title": "Diplôme d'études en langue française — DELF B2",
+    "img": "img/delf.jpg",
+    "alt": "DELF diploma logo",
+    "date": "January 2017"
+  },
+  {
+    "title": "Goethe-Zertifikat — B1",
+    "img": "img/goethe.png",
+    "alt": "Goethe-Institut logo",
+    "date": "October 2022"
+  },
+  {
+    "title": "Permiso de Conducción B (Driving License)",
+    "img": "img/dgt.jpg",
+    "alt": "Spanish DGT logo",
+    "date": "December 2023"
+  }
+]

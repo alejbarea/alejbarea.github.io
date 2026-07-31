@@ -1,0 +1,24 @@
+{
+  "name": "Alejandro Barea Moreno",
+  "eyebrow": "Mathematician & Physicist · Mathematical Biology",
+  "role": "PhD Student at the University of Vienna",
+  "statement": "I study how collective motion and transport in living systems can be described by PDE and kinetic models — from ion fluxes in neuronal nanodomains to chemotactic cell populations.",
+  "bio": "I'm Alejandro, a mathematician and physicist from Spain. I specialize in mathematical biology and have worked with computational and mathematical models applied to medicine. Currently I am a PhD student at Sara Merino Aceituno's group at the University of Vienna. I hope you enjoy your stay!",
+  "groupUrl": "https://sites.google.com/view/saramerinoaceituno/herd",
+  "groupLabel": "Sara Merino Aceituno's group",
+  "interests": [
+    "Kinetic & PDE models",
+    "Collective behaviour",
+    "Chemotaxis",
+    "Electro-diffusion",
+    "Asymptotic analysis",
+    "Numerical simulation"
+  ],
+  "cv": "uploads/CV_AlejandroBareaMoreno.pdf",
+  "github": "https://github.com/alejbarea",
+  "githubHandle": "@alejbarea",
+  "email": "alexbarea2@gmail.com",
+  "phone": "(+34) 601 116 749",
+  "phoneHref": "tel:+34601116749",
+  "location": "Jerez de la Frontera, Cádiz, Spain"
+}

@@ -1,0 +1,19 @@
+{
+  "articles": [
+    {
+      "authors": [
+        { "t": "Paquin-Lefebvre F", "me": false },
+        { "t": "Barea Moreno A", "me": true },
+        { "t": "Holcman D", "me": false }
+      ],
+      "title": "Voltage Laws in Nanodomains Revealed by Asymptotics and Simulations of Electro-Diffusion Equations.",
+      "venue": "SIAM Journal on Applied Mathematics",
+      "year": "2025",
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2412.20570" },
+        { "label": "SIAM", "url": "https://epubs.siam.org/doi/10.1137/25M1725553" }
+      ]
+    }
+  ],
+  "talks": []
+}

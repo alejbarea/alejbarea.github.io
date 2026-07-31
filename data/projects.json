@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Minecraft's Valheim Mod",
+    "img": "img/ValheimMod.png",
+    "alt": "Screenshot of the Valheim mod for Minecraft",
+    "desc": "Some of Valheim's features included in Minecraft via Forge modding.",
+    "tags": ["Java", "Forge"],
+    "url": "https://github.com/alejbarea/ValheimMod",
+    "linkLabel": "See more"
+  },
+  {
+    "title": "Paris Underground",
+    "img": "img/metroparis.png",
+    "alt": "Map of the Paris metro",
+    "desc": "Use of Dijkstra's algorithm in modelling Paris' underground routes.",
+    "tags": ["Graphs", "Python"],
+    "url": "https://github.com/alejbarea/DijkstraMU4MA016",
+    "linkLabel": "See more"
+  },
+  {
+    "title": "ODE and PDE Models in Neuroscience",
+    "img": "img/tfgneuro.png",
+    "alt": "Figure from the neuroscience bachelor thesis",
+    "desc": "Bachelor thesis: analysis and simulation of some ODE and PDE models used in neuroscience, in collaboration with the department of EDAN at Universidad de Sevilla.",
+    "tags": ["PDE", "Neuroscience"],
+    "url": "uploads/TFG_neuroscience.pdf",
+    "linkLabel": "Read the thesis"
+  },
+  {
+    "title": "Sitemap Scraper",
+    "img": "img/webBien.jpg",
+    "alt": "Illustration of a spider web",
+    "desc": "Customizable web scraping tool using Python's library BeautifulSoup.",
+    "tags": ["Python"],
+    "url": "",
+    "linkLabel": ""
+  },
+  {
+    "title": "Classic Games with pygame",
+    "img": "img/tetrisBien.jpg",
+    "alt": "Tetris-like blocks",
+    "desc": "Some classic games remade using Python's library pygame.",
+    "tags": ["Python", "pygame"],
+    "url": "https://github.com/alejbarea/classicGamesWithPygame",
+    "linkLabel": "See more"
+  },
+  {
+    "title": "Stain Detector",
+    "img": "img/coffee.jpg",
+    "alt": "Coffee cup with stains",
+    "desc": "A project focused on detecting stains using image processing techniques.",
+    "tags": ["Machine learning", "Imaging"],
+    "url": "https://github.com/alejbarea/Machine-Learning-Manchas",
+    "linkLabel": "See more"
+  }
+]
