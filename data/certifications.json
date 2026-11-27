@@ -1,26 +1,44 @@
 [
   {
-    "title": "Cambridge Certificate in Advanced English — C1",
-    "img": "img/cambridge.jpeg",
-    "alt": "Cambridge English logo",
-    "date": "June 2016"
+    "title": "Mathematical Methods for Quantitative Finance — Verified Certificate",
+    "img": "",
+    "alt": "edX logo",
+    "issuer": "edX",
+    "date": "February 2025"
+  },
+  {
+    "title": "COBOL Certificate",
+    "img": "",
+    "alt": "FUNDAE — Fundación Estatal para la Formación en el Empleo logo",
+    "issuer": "FUNDAE — Fundación Estatal para la Formación en el Empleo",
+    "date": "December 2024"
+  },
+  {
+    "title": "Driving Licence B (Permiso de Conducción B)",
+    "img": "img/dgt.jpg",
+    "alt": "Dirección General de Tráfico logo",
+    "issuer": "Dirección General de Tráfico",
+    "date": "December 2023"
+  },
+  {
+    "title": "Goethe-Zertifikat B1",
+    "img": "img/goethe.png",
+    "alt": "Goethe-Institut logo",
+    "issuer": "Goethe-Institut",
+    "date": "October 2022"
   },
   {
     "title": "Diplôme d'études en langue française — DELF B2",
     "img": "img/delf.jpg",
-    "alt": "DELF diploma logo",
+    "alt": "Ministère de l'Éducation nationale logo",
+    "issuer": "Ministère de l'Éducation nationale",
     "date": "January 2017"
   },
   {
-    "title": "Goethe-Zertifikat — B1",
-    "img": "img/goethe.png",
-    "alt": "Goethe-Institut logo",
-    "date": "October 2022"
-  },
-  {
-    "title": "Permiso de Conducción B (Driving License)",
-    "img": "img/dgt.jpg",
-    "alt": "Spanish DGT logo",
-    "date": "December 2023"
+    "title": "Cambridge Certificate in Advanced English (C1)",
+    "img": "img/cambridge.jpeg",
+    "alt": "Cambridge English logo",
+    "issuer": "Cambridge English",
+    "date": "June 2016"
   }
 ]

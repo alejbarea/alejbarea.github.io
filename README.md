@@ -66,7 +66,7 @@ This file has two lists, `articles` and `talks`:
 Images: drop the file in `img/` first, then reference it as `img/yourfile.png`. Project
 and hobby images are cropped to a 3:2 rectangle, so any size works.
 
-To update the CV, just replace `uploads/CV_AlejandroBareaMoreno.pdf` with the new file
+To update the CV, just replace `uploads/main.pdf` with the new file
 (same filename, nothing else to change).
 
 ### Changing the look

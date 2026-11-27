@@ -684,3 +684,22 @@ main, .site-footer { position: relative; z-index: 1; }
   .section, .site-footer { border: none; padding: 1.5rem 0; }
   body { background: #fff; color: #000; }
 }
+
+/* Monogram shown when an entry or certificate has no logo image. */
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.25rem;
+  height: 3.25rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg, #fff);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+.teach-logo .logo-badge { min-width: 2.5rem; height: 2.5rem; padding: 0 0.5rem; font-size: 0.85rem; }
+.cert-badge { display: flex; justify-content: center; align-items: center; height: 5.5rem; margin-bottom: 1rem; }

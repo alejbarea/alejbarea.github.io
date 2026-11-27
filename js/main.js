@@ -52,7 +52,7 @@
     if (document.documentElement.hasAttribute('data-prerendered')) return;
     if (!R) { console.warn('js/render.js not loaded; sections will be empty.'); return; }
 
-    var files = ['profile', 'education', 'experience', 'teaching', 'publications', 'projects', 'certifications', 'hobbies'];
+    var files = ['profile', 'education', 'experience', 'teaching', 'publications', 'schools', 'awards', 'projects', 'certifications', 'hobbies'];
     Promise.all(files.map(getJSON)).then(function (r) {
       var d = {};
       files.forEach(function (name, i) { d[name] = r[i]; });
@@ -64,6 +64,8 @@
       setHTML('[data-teaching]', R.teaching(d.teaching));
       setHTML('[data-articles]', R.articles(pubs.articles));
       setHTML('[data-talks]', R.talks(pubs.talks));
+      setHTML('[data-schools]', R.schools(d.schools));
+      setHTML('[data-awards]', R.awards(d.awards));
       setHTML('[data-cards="projects"]', R.cards(d.projects));
       setHTML('[data-certs]', R.certs(d.certifications));
       setHTML('[data-cards="hobbies"]', R.cards(d.hobbies));

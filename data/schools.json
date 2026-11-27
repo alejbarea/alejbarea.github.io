@@ -1,0 +1,51 @@
+[
+  {
+    "title": "DocCourse “PDEs: Theoretical and Numerical Analysis and Control”",
+    "kind": "Doctoral course",
+    "event": "IMUS, Universidad de Sevilla",
+    "place": "Sevilla, Spain",
+    "date": "September – November 2026"
+  },
+  {
+    "title": "VSM Summer School 2026",
+    "kind": "Summer school",
+    "event": "Vienna School of Mathematics",
+    "place": "Strobl, Austria",
+    "date": "September 2026"
+  },
+  {
+    "title": "From Microscopic Dynamics to Continuum Limits — ACDC Autumn School",
+    "kind": "Autumn school",
+    "event": "",
+    "place": "Amsterdam, Netherlands",
+    "date": "October 2025"
+  },
+  {
+    "title": "VSM Summer School 2025",
+    "kind": "Summer school",
+    "event": "Vienna School of Mathematics",
+    "place": "Dienten am Hochkönig, Austria",
+    "date": "September 2025"
+  },
+  {
+    "title": "Scikit-Learn Course",
+    "kind": "Course",
+    "event": "PSL Graduate Program in Life Sciences, École Normale Supérieure",
+    "place": "Paris, France",
+    "date": "2024"
+  },
+  {
+    "title": "nanoGUNE Winter School 2023",
+    "kind": "Winter school",
+    "event": "CIC nanoGUNE",
+    "place": "San Sebastián, Spain",
+    "date": "2023"
+  },
+  {
+    "title": "Applications of the Structural Stability Framework to Study Community Ecology",
+    "kind": "Doctoral course",
+    "event": "Universidad de Sevilla",
+    "place": "Sevilla, Spain",
+    "date": "2022"
+  }
+]

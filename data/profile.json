@@ -7,18 +7,22 @@
   "groupUrl": "https://sites.google.com/view/saramerinoaceituno/herd",
   "groupLabel": "Sara Merino Aceituno's group",
   "interests": [
-    "Kinetic & PDE models",
-    "Collective behaviour",
+    "Modelling of biological systems",
+    "Kinetic theory",
+    "Collective cell migration",
     "Chemotaxis",
     "Electro-diffusion",
+    "Mean-field limits",
     "Asymptotic analysis",
-    "Numerical simulation"
+    "Numerical simulation & HPC"
   ],
-  "cv": "uploads/CV_AlejandroBareaMoreno.pdf",
+  "cv": "uploads/main.pdf",
   "github": "https://github.com/alejbarea",
   "githubHandle": "@alejbarea",
-  "email": "alexbarea2@gmail.com",
+  "email": "alejandro.barea.moreno@univie.ac.at",
   "phone": "(+34) 601 116 749",
   "phoneHref": "tel:+34601116749",
-  "location": "Jerez de la Frontera, Cádiz, Spain"
+  "location": "Vienna, Austria",
+  "scholar": "https://scholar.google.com/citations?user=PKuz-M8AAAAJ&hl=es",
+  "linkedin": "https://www.linkedin.com/in/alejandro-barea-moreno-8b78a9229/"
 }

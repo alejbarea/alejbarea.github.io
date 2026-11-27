@@ -41,6 +41,17 @@ function fillContainer(html, emptyTag, inner) {
   return replaceOnce(html, emptyTag, open + inner + close);
 }
 
+/* Plain recursive copy. fs.cpSync crashes the Node 24 process on Windows
+   when the path contains non-ASCII characters (e.g. "Informática"). */
+function copyRecursive(src, dst) {
+  if (fs.statSync(src).isDirectory()) {
+    fs.mkdirSync(dst, { recursive: true });
+    for (const name of fs.readdirSync(src)) copyRecursive(path.join(src, name), path.join(dst, name));
+  } else {
+    fs.copyFileSync(src, dst);
+  }
+}
+
 function build() {
   const profile = readJSON('profile');
   const publications = readJSON('publications');
@@ -48,6 +59,8 @@ function build() {
     education: readJSON('education'),
     experience: readJSON('experience'),
     teaching: readJSON('teaching'),
+    schools: readJSON('schools'),
+    awards: readJSON('awards'),
     projects: readJSON('projects'),
     certifications: readJSON('certifications'),
     hobbies: readJSON('hobbies')
@@ -80,6 +93,8 @@ function build() {
   html = fillContainer(html, '<div class="teach-list" data-teaching></div>', R.teaching(data.teaching));
   html = fillContainer(html, '<div data-articles></div>', R.articles(publications.articles));
   html = fillContainer(html, '<div data-talks></div>', R.talks(publications.talks));
+  html = fillContainer(html, '<div data-schools></div>', R.schools(data.schools));
+  html = fillContainer(html, '<div data-awards></div>', R.awards(data.awards));
   html = fillContainer(html, '<div class="card-grid" data-cards="projects"></div>', R.cards(data.projects));
   html = fillContainer(html, '<div class="cert-grid" data-certs></div>', R.certs(data.certifications));
   html = fillContainer(html, '<div class="card-grid card-grid-2" data-cards="hobbies"></div>', R.cards(data.hobbies));
@@ -96,7 +111,7 @@ function build() {
   fs.mkdirSync(DIST);
   for (const entry of fs.readdirSync(ROOT)) {
     if (skip.has(entry)) continue;
-    fs.cpSync(path.join(ROOT, entry), path.join(DIST, entry), { recursive: true });
+    copyRecursive(path.join(ROOT, entry), path.join(DIST, entry));
   }
   fs.writeFileSync(path.join(DIST, 'index.html'), html);
 

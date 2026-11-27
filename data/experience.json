@@ -2,17 +2,33 @@
   {
     "org": "Sopra Steria",
     "logo": "img/sopra.png",
-    "date": "12/2024 — 7/2025",
+    "date": "Dec 2024 — Jul 2025",
     "points": [
-      "Assisting different clients in regards to the implementation of mainframe applications and DB2 databases. I worked with the COBOL language as well as JCL and SQL."
+      "Mainframe Developer. Implementation of mainframe applications and DB2 databases for different clients, using COBOL, JCL and SQL."
     ]
   },
   {
-    "org": "École Normale Supérieure",
+    "org": "École Normale Supérieure (IBENS)",
     "logo": "img/ens.png",
-    "date": "3/2024 — 9/2024",
+    "date": "Mar 2024 — Aug 2024",
     "points": [
-      "Worked with the Group of Data Modeling, Computational Biology and Predictive Medicine, Applied Mathematics directed by Dr. David Holcman at the IBENS (Institut de Biologie de l'École Normale Supérieure). There, I obtained numerical and analytical solutions for the Poisson–Nernst–Planck PDE system using COMSOL and techniques of asymptotic calculation. I also developed a basic ODE model for the ion flux at the mitochondrial inner membrane."
+      "Master's research intern. Group of Data Modeling, Computational Biology and Predictive Medicine (Dr. David Holcman). Numerical and analytical solutions of the Poisson–Nernst–Planck system with COMSOL and asymptotic methods; ODE model of ion flux at the mitochondrial inner membrane."
+    ]
+  },
+  {
+    "org": "ONG AIDA (AIDA Books & More)",
+    "logo": "img/aida.png",
+    "date": "Jul 2020 — Jan 2024",
+    "points": [
+      "Library Assistant (volunteer). Volunteer at a non-profit network of second-hand bookshops whose proceeds fund medical treatment for people in need."
+    ]
+  },
+  {
+    "org": "SAEM Thales",
+    "logo": "",
+    "date": "2018 — 2019",
+    "points": [
+      "Assistant, mathematical olympiad (volunteer). Supervised and assisted in the organisation of the “CO+” mathematical olympiad exams (2018 and 2019)."
     ]
   }
 ]

@@ -33,6 +33,19 @@
       esc(label) + ' ' + extIcon(size) + '</a>';
   }
 
+  // Logo image, or a monogram badge when an entry has no logo.
+  function logoOrBadge(src, name) {
+    if (src) return '<img src="' + a(src) + '" alt="' + a((name || '') + ' logo') + '" loading="lazy">';
+    var s = String(name || '?');
+    // Prefer an acronym the name already carries: "… (UNIR)" or "FUNDAE — …".
+    var acr = s.match(/\(([A-Z]{2,6})\)/) || s.match(/^([A-Z]{2,6})\b/);
+    var mono = acr ? acr[1] : s.replace(/\(.*?\)/g, '').split(/[\s\-]+/)
+      .filter(function (w) { return /^[A-ZÀ-Ý]/.test(w); })
+      .slice(0, 3).map(function (w) { return w.charAt(0); }).join('');
+    if (!mono) mono = s.slice(0, 3);
+    return '<span class="logo-badge" aria-hidden="true">' + esc(mono) + '</span>';
+  }
+
   // Education / experience — same shape.
   function entry(e) {
     var pts = e.points || [];
@@ -40,7 +53,7 @@
       ? '<ul>' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'
       : '<p>' + esc(pts[0] || '') + '</p>';
     return '<article class="entry">' +
-      '<div class="entry-logo"><img src="' + a(e.logo) + '" alt="' + a((e.org || '') + ' logo') + '" loading="lazy"></div>' +
+      '<div class="entry-logo">' + logoOrBadge(e.logo, e.org) + '</div>' +
       '<div class="entry-body"><div class="entry-head"><h3>' + esc(e.org) + '</h3>' +
       (e.date ? '<span class="entry-date">' + esc(e.date) + '</span>' : '') +
       '</div>' + body + '</div></article>';
@@ -53,7 +66,7 @@
       : esc(t.course);
     var meta = (t.role || '') + (t.role && t.institution ? ' · ' : '') + (t.institution || '');
     return '<article class="teach-row">' +
-      '<div class="teach-logo"><img src="' + a(t.logo) + '" alt="' + a((t.institution || '') + ' logo') + '" loading="lazy"></div>' +
+      '<div class="teach-logo">' + logoOrBadge(t.logo, t.institution) + '</div>' +
       '<div><h3 class="teach-course">' + course + '</h3><p class="teach-meta">' + esc(meta) + '</p></div>' +
       (t.term ? '<span class="teach-term">' + esc(t.term) + '</span>' : '') +
       '</article>';
@@ -97,6 +110,14 @@
     return '<p class="empty-note">No talks or posters listed yet — check back soon.</p>';
   }
 
+  // Schools/courses and awards reuse the talk row: title, meta line, date.
+  function datedList(list, emptyNote) {
+    if (list && list.length) return list.map(talkItem).join('');
+    return '<p class="empty-note">' + esc(emptyNote) + '</p>';
+  }
+  function schools(list) { return datedList(list, 'Nothing listed yet.'); }
+  function awards(list) { return datedList(list, 'Nothing listed yet.'); }
+
   // Projects and hobbies share the card; projects also carry tags.
   function card(c) {
     var body = '<h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p>';
@@ -110,7 +131,9 @@
   function cards(list) { return (list || []).map(card).join(''); }
 
   function cert(c) {
-    return '<article class="cert"><img src="' + a(c.img) + '" alt="' + a(c.alt || '') + '" loading="lazy">' +
+    var pic = c.img ? '<img src="' + a(c.img) + '" alt="' + a(c.alt || '') + '" loading="lazy">'
+                    : '<div class="cert-badge">' + logoOrBadge('', c.issuer || c.title) + '</div>';
+    return '<article class="cert">' + pic +
       '<h3>' + esc(c.title) + '</h3><p class="cert-date">' + esc(c.date) + '</p></article>';
   }
   function certs(list) { return (list || []).map(cert).join(''); }
@@ -144,6 +167,8 @@
     if (p.email) items.push(contactItem('mail', p.email, 'mailto:' + p.email));
     if (p.location) items.push(contactItem('pin', p.location, null));
     if (p.githubHandle || p.github) items.push(contactItem('github', p.githubHandle || p.github, p.github || null, true));
+    if (p.scholar) items.push(contactItem('external', 'Google Scholar', p.scholar, true));
+    if (p.linkedin) items.push(contactItem('external', 'LinkedIn', p.linkedin, true));
     return items.join('');
   }
 
@@ -153,6 +178,8 @@
     teaching: teaching,
     articles: articles,
     talks: talks,
+    schools: schools,
+    awards: awards,
     cards: cards,
     certs: certs,
     interests: interests,

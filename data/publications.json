@@ -2,18 +2,83 @@
   "articles": [
     {
       "authors": [
-        { "t": "Paquin-Lefebvre F", "me": false },
-        { "t": "Barea Moreno A", "me": true },
-        { "t": "Holcman D", "me": false }
+        {
+          "t": "Paquin-Lefebvre F",
+          "me": false
+        },
+        {
+          "t": "Barea Moreno A",
+          "me": true
+        },
+        {
+          "t": "Holcman D",
+          "me": false
+        }
       ],
-      "title": "Voltage Laws in Nanodomains Revealed by Asymptotics and Simulations of Electro-Diffusion Equations.",
-      "venue": "SIAM Journal on Applied Mathematics",
-      "year": "2025",
+      "title": "Voltage Laws in Nanodomains Revealed by Asymptotics and Numerical Simulations of Electro-Diffusion Equations.",
+      "venue": "Multiscale Modeling & Simulation 24(1):365–397",
+      "year": "2026",
       "links": [
-        { "label": "arXiv", "url": "https://arxiv.org/abs/2412.20570" },
-        { "label": "SIAM", "url": "https://epubs.siam.org/doi/10.1137/25M1725553" }
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2412.20570"
+        },
+        {
+          "label": "DOI",
+          "url": "https://epubs.siam.org/doi/10.1137/25M1725553"
+        }
       ]
     }
   ],
-  "talks": []
+  "talks": [
+    {
+      "title": "Advantages of Heterogeneity in Flocks",
+      "kind": "Talk",
+      "event": "Seminario PhD, Instituto de Matemáticas de la Universidad de Sevilla (IMUS)",
+      "place": "Sevilla, Spain",
+      "date": "November 2026"
+    },
+    {
+      "title": "A Pseudo-3D Modeling Approach to Understand Heterogeneity in Collective Cell Migration",
+      "kind": "Talk",
+      "event": "3rd Workshop on “Mathematical Modeling in Biology and Medicine”",
+      "place": "Vienna, Austria",
+      "date": "July 2026"
+    },
+    {
+      "title": "A Pseudo-3D Modelling Approach to Understand Collective Chemotaxis and Cryptic Lamellipodia",
+      "kind": "Poster",
+      "event": "Collective Movement and Pattern Formation: Biology, Modelling and Analysis",
+      "place": "Edinburgh, United Kingdom",
+      "date": "July 2026"
+    },
+    {
+      "title": "Does Speed Matter? Investigating the Role of Cell Speed Heterogeneity in Collective Migration",
+      "kind": "Poster",
+      "event": "Asymptotic Behaviors of Systems of PDEs Arising in Physics and Biology: Theoretical and Numerical Points of View (6th edition)",
+      "place": "Lille, France",
+      "date": "June 2026"
+    },
+    {
+      "title": "Does Speed Matter? Investigating the Role of Cell Speed Heterogeneity in Collective Migration",
+      "kind": "Poster",
+      "event": "CJC-MA 2026: Congrès des Jeunes Chercheur.e.s en Mathématiques Appliquées",
+      "place": "Paris, France",
+      "date": "March 2026"
+    },
+    {
+      "title": "Does Speed Matter? Investigating the Role of Cell Speed Heterogeneity in Collective Migration",
+      "kind": "Poster",
+      "event": "4th SFB International Workshop 2025 “Taming Complexity in Partial Differential Systems”",
+      "place": "Vienna, Austria",
+      "date": "February 2026"
+    },
+    {
+      "title": "Does Speed Matter? Investigating the Role of Cell Speed Heterogeneity in Collective Migration",
+      "kind": "Poster",
+      "event": "ESI Workshop “Modelling Diffusive Systems” (MoDiS 2026)",
+      "place": "Vienna, Austria",
+      "date": "January 2026"
+    }
+  ]
 }

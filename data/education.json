@@ -1,29 +1,35 @@
 [
   {
-    "org": "Universität Wien",
+    "org": "University of Vienna",
     "logo": "img/wuni.png",
-    "date": "9/2025 — Present",
+    "date": "Aug 2025 — Present",
     "points": [
-      "PhD student in Mathematics working on mathematical models in biology under the supervision of Sara Merino Aceituno."
+      "PhD in Mathematics, supervised by Sara Merino Aceituno. Topic: Impact of heterogeneity in collective cell migration (Aug 2025 — Present)."
     ]
   },
   {
-    "org": "Universidad de Sevilla",
-    "logo": "img/us.png",
-    "date": "2018 — 2023",
+    "org": "Universidad Internacional de La Rioja (UNIR)",
+    "logo": "",
+    "date": "Mar 2025 — Mar 2026",
     "points": [
-      "Double degree in Physics and Mathematics, 2018–2023.",
-      "Collaboration grant with the department of Numerical Analysis and Differential Equations, 2022–2023.",
-      "Doctoral course: Applications of the structural stability framework to study community ecology, 2022."
+      "Máster en Asesoramiento Financiero y Bancario (Financial and Banking Advisory) (Mar 2025 — Mar 2026)."
     ]
   },
   {
     "org": "Sorbonne Université",
     "logo": "img/su.png",
-    "date": "2021 — 2024",
+    "date": "Sep 2021 — Oct 2024",
     "points": [
-      "ERASMUS+ Programme, 2021–2022.",
-      "M2 Mathématiques et applications: Mathématiques de la modélisation. Parcours MBIO, 2023–2024."
+      "M2 Mathématiques et applications — Mathématiques de la modélisation (parcours MBIO) (Sep 2023 — Oct 2024).",
+      "ERASMUS+ exchange — Mathématiques et physique (Sep 2021 — Jun 2022)."
+    ]
+  },
+  {
+    "org": "Universidad de Sevilla",
+    "logo": "img/us.png",
+    "date": "Sep 2018 — Jun 2023",
+    "points": [
+      "Double Degree in Mathematics and Physics (Sep 2018 — Jun 2023)."
     ]
   }
 ]
