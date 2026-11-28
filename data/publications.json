@@ -32,6 +32,13 @@
   ],
   "talks": [
     {
+      "title": "Run, tumble, divide and. . . die. Kinetic and macroscopic limits for collective cell migration",
+      "kind": "Talk",
+      "event": "DocCourse “PDEs: Theoretical and Numerical Analysis and Control”",
+      "place": "Sevilla, Spain",
+      "date": "November 2026"
+    },
+    {
       "title": "Advantages of Heterogeneity in Flocks",
       "kind": "Talk",
       "event": "Seminario PhD, Instituto de Matemáticas de la Universidad de Sevilla (IMUS)",
