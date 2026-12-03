@@ -66,6 +66,7 @@ function build() {
     hobbies: readJSON('hobbies')
   };
   const esc = R.esc;
+  const tx = (s) => R.esc(R.typeset(s));
 
   let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
@@ -74,13 +75,13 @@ function build() {
 
   // <title> and hero identity text.
   html = html.replace(/<title>[\s\S]*?<\/title>/,
-    '<title>' + esc(profile.name) + ' — Mathematician</title>');
-  html = fillContainer(html, '<p class="eyebrow" data-profile="eyebrow"></p>', esc(profile.eyebrow));
-  html = fillContainer(html, '<h1 data-profile="name"></h1>', esc(profile.name));
-  html = fillContainer(html, '<p class="hero-role" data-profile="role"></p>', esc(profile.role));
-  html = fillContainer(html, '<p class="hero-statement" data-profile="statement"></p>', esc(profile.statement));
+    '<title>' + esc(profile.name) + ', Mathematician</title>');
+  html = fillContainer(html, '<figcaption class="hero-caption" data-profile="eyebrow"></figcaption>', tx(profile.eyebrow));
+  html = fillContainer(html, '<h1 data-profile="name"></h1>', tx(profile.name));
+  html = fillContainer(html, '<p class="lead hero-role" data-profile="role"></p>', tx(profile.role));
+  html = fillContainer(html, '<p class="statement" data-profile="statement"></p>', tx(profile.statement));
   html = fillContainer(html, '<p class="hero-bio" id="hero-bio"></p>', R.bioHTML(profile));
-  html = fillContainer(html, '<ul class="hero-tags" id="hero-tags"></ul>', R.interests(profile.interests));
+  html = fillContainer(html, '<ul class="hero-tags" id="hero-tags" aria-label="Research interests"></ul>', R.interests(profile.interests));
 
   // Hero call-to-action targets.
   html = replaceOnce(html, 'id="cta-cv" href="#"', 'id="cta-cv" href="' + esc(profile.cv) + '"');
@@ -88,25 +89,27 @@ function build() {
   html = replaceOnce(html, 'id="cta-email" href="#"', 'id="cta-email" href="' + esc('mailto:' + profile.email) + '"');
 
   // Section lists.
-  html = fillContainer(html, '<div data-entries="education"></div>', R.entries(data.education));
-  html = fillContainer(html, '<div data-entries="experience"></div>', R.entries(data.experience));
-  html = fillContainer(html, '<div class="teach-list" data-teaching></div>', R.teaching(data.teaching));
+  html = fillContainer(html, '<div class="journey" data-journey></div>',
+    R.journey(readJSON('journey'), readJSON('journey-map')));
+  html = fillContainer(html, '<div class="record-rows" data-entries="education"></div>', R.entries(data.education));
+  html = fillContainer(html, '<div class="record-rows" data-entries="experience"></div>', R.entries(data.experience));
+  html = fillContainer(html, '<div class="record-rows teach-list" data-teaching></div>', R.teaching(data.teaching));
   html = fillContainer(html, '<div data-articles></div>', R.articles(publications.articles));
   html = fillContainer(html, '<div data-talks></div>', R.talks(publications.talks));
   html = fillContainer(html, '<div data-schools></div>', R.schools(data.schools));
   html = fillContainer(html, '<div data-awards></div>', R.awards(data.awards));
   html = fillContainer(html, '<div class="card-grid" data-cards="projects"></div>', R.cards(data.projects));
-  html = fillContainer(html, '<div class="cert-grid" data-certs></div>', R.certs(data.certifications));
+  html = fillContainer(html, '<div class="cert-list" data-certs></div>', R.certs(data.certifications));
   html = fillContainer(html, '<div class="card-grid card-grid-2" data-cards="hobbies"></div>', R.cards(data.hobbies));
 
   // Contact list + colophon name.
   html = fillContainer(html, '<ul class="contact-list" id="contact-list"></ul>', R.contact(profile));
   html = replaceOnce(html,
     '<span data-profile="name">Alejandro Barea Moreno</span>',
-    '<span data-profile="name">' + esc(profile.name) + '</span>');
+    '<span data-profile="name">' + tx(profile.name) + '</span>');
 
   // Assemble ./dist: copy the whole site, then overwrite index.html.
-  const skip = new Set(['dist', '.git', '.github', 'node_modules', 'build.cjs', 'README.md', 'package.json', 'package-lock.json']);
+  const skip = new Set(['dist', '.git', '.github', '.hallmark', 'node_modules', 'tools', 'build.cjs', 'README.md', 'package.json', 'package-lock.json']);
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST);
   for (const entry of fs.readdirSync(ROOT)) {

@@ -14,15 +14,17 @@ GitHub Pages deploys automatically.
 | `data/*.json` | **The content of each section — this is what you edit** |
 | `index.html` | Page structure only (a template); the build fills in the content |
 | `build.cjs` | Bakes `data/*.json` into `index.html` at deploy time (`node build.cjs` → `dist/`) |
-| `css/style.css` | All styling; colors and fonts are defined once at the top |
+| `css/tokens.css` | Every color, font and spacing step, light and dark (`[data-theme="dark"]`) |
+| `css/base.css`, `css/style.css` | Shared base rules, then the page's own styling |
 | `js/render.js` | Turns the JSON into HTML — shared by the build and the browser |
 | `js/main.js` | Renders sections when not pre-baked, plus menu, theme, background |
 | `js/theme.js` | Applies dark/light theme before the page paints |
 | `.github/workflows/deploy.yml` | Runs the build and deploys `dist/` to Pages on every push |
-| `fonts/` | Self-hosted fonts (Newsreader for headings, Inter for text) |
+| `fonts/` | Self-hosted fonts (Hanken Grotesk for headings, Newsreader for text, IBM Plex Mono for dates) |
 | `img/` | Images and logos |
 | `uploads/` | CV and other PDFs |
 | `404.html` | Shown when someone opens a URL that doesn't exist |
+| `tools/make-map.cjs` | Regenerates the Journey map outlines (`data/journey-map.json`); rarely needed |
 | `dist/` | Generated build output (git-ignored) — never edit by hand |
 
 ### How the build works
@@ -43,6 +45,7 @@ commas between items) and edit the values.
 | Section | File | Notes |
 |---|---|---|
 | Intro, interests, contact | `data/profile.json` | Name, bio, interest chips, email/phone/links |
+| Journey (map) | `data/journey.json` | See below |
 | Education | `data/education.json` | `points` is a list — one point shows as a line, several show as bullets |
 | Experience | `data/experience.json` | Same shape as education |
 | Teaching | `data/teaching.json` | `course`, `role`, `institution`, `term`, `logo` |
@@ -50,6 +53,21 @@ commas between items) and edit the values.
 | Projects | `data/projects.json` | `tags` are the little labels; leave `url` empty for no link |
 | Certifications | `data/certifications.json` | |
 | Hobbies | `data/hobbies.json` | |
+
+### Adding a stop to the Journey map (`data/journey.json`)
+
+This file has two parts:
+
+- `cities` — each place on the map, with its `name`, `country` (shaded on the map),
+  `lon`/`lat` in degrees, and `label` (`"above"` or `"below"` the dot, whichever keeps the
+  name clear of the route).
+- `stops` — your path **in chronological order**. Each stop names a `city` from the list
+  above plus a `title`, `org`, `date` and `logo`. The route, the numbered badges and the
+  plane follow this order automatically.
+
+The map covers Europe. If a new city falls outside it, widen `BOUNDS` at the top of
+`tools/make-map.cjs` and re-run it (instructions are in that file) to regenerate
+`data/journey-map.json`. Country names must match the ones in that file.
 
 ### Adding a paper, talk, or poster (`data/publications.json`)
 
@@ -71,9 +89,10 @@ To update the CV, just replace `uploads/main.pdf` with the new file
 
 ### Changing the look
 
-Open `css/style.css` — the first block (`:root`) defines every color, font, and radius
-as variables. Change `--accent` there (and in `[data-theme="dark"]`) to re-theme the
-entire site.
+Open `css/tokens.css`: the `:root` block defines every color, font and spacing step as
+variables, and `[data-theme="dark"]` re-defines the colors for dark mode. Change
+`--color-accent` in both to re-theme the site. The chemotaxis cells in the background
+take `--color-cell` and `--color-cell-nucleus` from the same file.
 
 ## Previewing locally
 

@@ -26,11 +26,11 @@
 
   function renderProfile(p) {
     if (!p) return;
-    setText('[data-profile="eyebrow"]', p.eyebrow);
-    setText('[data-profile="name"]', p.name);
-    setText('[data-profile="role"]', p.role);
-    setText('[data-profile="statement"]', p.statement);
-    if (p.name) document.title = p.name + ' — Mathematician';
+    setText('[data-profile="eyebrow"]', R.typeset(p.eyebrow));
+    setText('[data-profile="name"]', R.typeset(p.name));
+    setText('[data-profile="role"]', R.typeset(p.role));
+    setText('[data-profile="statement"]', R.typeset(p.statement));
+    if (p.name) document.title = p.name + ', Mathematician';
     setHTML('#hero-bio', R.bioHTML(p));
     setHTML('#hero-tags', R.interests(p.interests));
     setHTML('#contact-list', R.contact(p));
@@ -49,16 +49,18 @@
 
   function loadContent() {
     // Already baked into the HTML at build time — nothing to do.
-    if (document.documentElement.hasAttribute('data-prerendered')) return;
+    if (document.documentElement.hasAttribute('data-prerendered')) { flyJourney(); return; }
     if (!R) { console.warn('js/render.js not loaded; sections will be empty.'); return; }
 
-    var files = ['profile', 'education', 'experience', 'teaching', 'publications', 'schools', 'awards', 'projects', 'certifications', 'hobbies'];
+    var files = ['profile', 'journey', 'journey-map', 'education', 'experience', 'teaching', 'publications', 'schools', 'awards', 'projects', 'certifications', 'hobbies'];
     Promise.all(files.map(getJSON)).then(function (r) {
       var d = {};
       files.forEach(function (name, i) { d[name] = r[i]; });
       var pubs = d.publications || {};
 
       renderProfile(d.profile);
+      setHTML('[data-journey]', R.journey(d.journey, d['journey-map']));
+      flyJourney();
       setHTML('[data-entries="education"]', R.entries(d.education));
       setHTML('[data-entries="experience"]', R.entries(d.experience));
       setHTML('[data-teaching]', R.teaching(d.teaching));
@@ -86,6 +88,76 @@
         }
       }
     });
+  }
+
+  /* ── Journey map ────────────────────────────────────────────────
+     Flies the plane along the legs in order, pausing at each stop and
+     lighting up that stop's card and city. Hovering a card lights its
+     city too. Without this (no JS, reduced motion) the map is static. */
+  function flyJourney() {
+    var svg = document.querySelector('.journey-map');
+    if (!svg) return;
+    var plane = svg.querySelector('.journey-plane');
+    var cards = document.querySelectorAll('.journey-stop');
+    var cityOf = function (id) { return svg.querySelector('.journey-city[data-city="' + id + '"]'); };
+
+    Array.prototype.forEach.call(cards, function (card) {
+      var city = cityOf(card.getAttribute('data-city'));
+      if (!city) return;
+      card.addEventListener('pointerenter', function () { city.classList.add('is-active'); });
+      card.addEventListener('pointerleave', function () { if (card !== current) city.classList.remove('is-active'); });
+    });
+
+    if (!plane || !cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var legs = {};
+    Array.prototype.forEach.call(svg.querySelectorAll('.journey-leg'), function (leg) {
+      legs[leg.getAttribute('data-from')] = { path: leg, len: leg.getTotalLength() };
+    });
+
+    var PAUSE = 1800, SPEED = 0.11;   // ms at each stop; map units per ms in flight
+    var current = null, stop = 0, since = null, visible = false;
+
+    function arrive(i) {
+      if (current) {
+        current.classList.remove('is-active');
+        var old = cityOf(current.getAttribute('data-city'));
+        if (old) old.classList.remove('is-active');
+      }
+      current = cards[i];
+      current.classList.add('is-active');
+      var city = cityOf(current.getAttribute('data-city'));
+      if (city) city.classList.add('is-active');
+    }
+
+    function frame(now) {
+      if (!visible) { since = null; return; }
+      if (since === null) since = now;
+      var t = now - since, leg = legs[stop];
+      var flight = leg ? leg.len / SPEED : 0;
+      if (t >= PAUSE + flight) {
+        stop = (stop + 1) % cards.length;
+        since = now;
+        arrive(stop);
+      } else if (leg && t > PAUSE) {
+        // Ease in and out of each flight.
+        var u = (t - PAUSE) / flight;
+        var d = (u * u * (3 - 2 * u)) * leg.len;
+        var p = leg.path.getPointAtLength(d), q = leg.path.getPointAtLength(Math.min(leg.len, d + 1));
+        var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        plane.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+      }
+      requestAnimationFrame(frame);
+    }
+
+    svg.classList.add('is-flying');
+    arrive(0);
+    // Only animate while the map is on screen.
+    new IntersectionObserver(function (entries) {
+      var was = visible;
+      visible = entries[0].isIntersecting;
+      if (visible && !was) requestAnimationFrame(frame);
+    }).observe(svg);
   }
 
   loadContent();
@@ -144,7 +216,9 @@
      A field of amoeboid cells that crawl up a Gaussian attractant
      gradient centred on the pointer, with soft steric repulsion so
      membranes deform against each other instead of overlapping.
-     Purely decorative and behind all content. */
+     Purely decorative and behind all content. The membrane takes the
+     --color-cell token and the nucleus --color-cell-nucleus (css/tokens.css),
+     re-read whenever the light/dark theme changes. */
   (function cells() {
     var canvas = document.getElementById('cell-bg');
     if (!canvas || !canvas.getContext) return;
@@ -165,7 +239,18 @@
 
     // Density scales with the viewport area, kept in a sensible band.
     var count = Math.round(Math.min(90, Math.max(24, (W() * H()) / 22000)));
-    var strength = 0.5;
+    var strength = 0.8;
+
+    // Colours come from the theme tokens, so the cells follow light and dark.
+    var ink = '', nucleusInk = '';
+    function readColours() {
+      var cs = getComputedStyle(document.documentElement);
+      ink = cs.getPropertyValue('--color-cell').trim();
+      nucleusInk = cs.getPropertyValue('--color-cell-nucleus').trim() || ink;
+    }
+    readColours();
+    new MutationObserver(function () { readColours(); if (reduce) tick(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     var cells = [];
     for (var i = 0; i < count; i++) {
@@ -193,8 +278,6 @@
     var t = 0;
     function tick() {
       t += 0.016;
-      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var base = dark ? '150, 205, 215' : '23, 111, 134';
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.lineWidth = 1;
 
@@ -286,15 +369,19 @@
           ctx.quadraticCurveTo(cur[0], cur[1], mm[0], mm[1]);
         }
         ctx.closePath();
-        ctx.fillStyle = 'rgba(' + base + ',' + (0.045 * strength).toFixed(4) + ')';
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.06 * strength;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(' + base + ',' + (0.14 * strength).toFixed(4) + ')';
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = 0.2 * strength;
         ctx.stroke();
         // Nucleus.
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r * 0.22, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + base + ',' + (0.16 * strength).toFixed(4) + ')';
+        ctx.fillStyle = nucleusInk;
+        ctx.globalAlpha = 0.3 * strength;
         ctx.fill();
+        ctx.globalAlpha = 1;
       }
 
       if (!reduce) requestAnimationFrame(tick);

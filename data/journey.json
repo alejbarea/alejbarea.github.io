@@ -1,0 +1,37 @@
+{
+  "cities": {
+    "sevilla": { "name": "Sevilla", "country": "Spain", "lon": -5.98, "lat": 37.39, "label": "below" },
+    "paris": { "name": "Paris", "country": "France", "lon": 2.35, "lat": 48.86, "label": "above" },
+    "vienna": { "name": "Vienna", "country": "Austria", "lon": 16.37, "lat": 48.21, "label": "above" }
+  },
+  "stops": [
+    {
+      "city": "sevilla",
+      "title": "Double Degree in Physics & Mathematics",
+      "org": "Universidad de Sevilla",
+      "date": "2018 — 2023",
+      "logo": "img/us.png"
+    },
+    {
+      "city": "paris",
+      "title": "Master's in Mathematical Modelling",
+      "org": "Sorbonne Université",
+      "date": "2023 — 2024",
+      "logo": "img/su.png"
+    },
+    {
+      "city": "sevilla",
+      "title": "Mainframe Developer",
+      "org": "Sopra Steria",
+      "date": "2024 — 2025",
+      "logo": "img/sopra.png"
+    },
+    {
+      "city": "vienna",
+      "title": "PhD in Mathematics",
+      "org": "Universität Wien",
+      "date": "2025 — Present",
+      "logo": "img/wuni.png"
+    }
+  ]
+}

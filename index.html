@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Alejandro Barea Moreno — Mathematician</title>
-  <meta name="description" content="Alejandro Barea Moreno — mathematician and physicist working on mathematical biology. PhD student at the University of Vienna.">
+  <title>Alejandro Barea Moreno, Mathematician</title>
+  <meta name="description" content="Alejandro Barea Moreno, mathematician and physicist working on mathematical biology. PhD student at the University of Vienna.">
 
   <!-- Security: only allow resources from this site itself (no third-party scripts/styles).
        connect-src 'self' lets main.js fetch the per-section JSON files in data/. -->
@@ -18,11 +18,12 @@
 
   <!-- Social sharing preview -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alejandro Barea Moreno — Mathematician">
+  <meta property="og:title" content="Alejandro Barea Moreno, Mathematician">
   <meta property="og:description" content="Mathematician and physicist working on mathematical biology. PhD student at the University of Vienna.">
   <meta property="og:url" content="https://alejbarea.github.io/">
   <meta property="og:image" content="https://alejbarea.github.io/img/alejandro.png">
 
+  <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <!-- theme.js must load early (not deferred) so the dark theme applies before first paint -->
@@ -34,7 +35,8 @@
 <body>
 
   <!-- Decorative chemotaxis background: amoeboid cells crawling toward the
-       pointer. Painted by js/main.js; skipped under reduced-motion. -->
+       pointer. Painted by js/main.js in the colours of the --color-cell tokens
+       (css/tokens.css); drawn as a single still frame under reduced-motion. -->
   <canvas id="cell-bg" aria-hidden="true"></canvas>
 
   <!-- Inline SVG icon sprite. Icons are referenced below with <use href="#icon-name">. -->
@@ -59,13 +61,14 @@
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#top">Alejandro Barea</a>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg width="22" height="22"><use href="#icon-menu"/></svg>
+        <svg width="22" height="22" aria-hidden="true"><use href="#icon-menu"/></svg>
       </button>
       <ul class="nav-menu" id="nav-menu">
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#journey">Journey</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#teaching">Teaching</a></li>
-        <li><a href="#publications">Publications</a></li>
         <li><a href="#schools">Schools</a></li>
         <li><a href="#awards">Awards</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -74,15 +77,15 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="theme-toggle" id="theme-toggle" aria-label="Switch between dark and light theme">
-        <svg class="icon-sun" width="18" height="18"><use href="#icon-sun"/></svg>
-        <svg class="icon-moon" width="18" height="18"><use href="#icon-moon"/></svg>
+        <svg class="icon-sun" width="18" height="18" aria-hidden="true"><use href="#icon-sun"/></svg>
+        <svg class="icon-moon" width="18" height="18" aria-hidden="true"><use href="#icon-moon"/></svg>
       </button>
     </nav>
   </header>
 
   <!-- ═══════════════════════════════════════════════════════════════════
        Section content is loaded from the per-section JSON files in data/
-       by js/main.js. To update the site, edit those files — not this markup.
+       by js/main.js. To update the site, edit those files, not this markup.
        Each section below is an empty container that gets filled at load.
        ═══════════════════════════════════════════════════════════════════ -->
   <main id="main">
@@ -90,104 +93,122 @@
     <!-- ════════════════════════ HERO ════════════════════════ (data/profile.json) -->
     <section class="hero" id="top">
       <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow" data-profile="eyebrow"></p>
+        <div class="intro">
           <h1 data-profile="name"></h1>
-          <p class="hero-role" data-profile="role"></p>
-          <p class="hero-statement" data-profile="statement"></p>
-          <p class="hero-bio" id="hero-bio"></p>
-          <ul class="hero-tags" id="hero-tags"></ul>
+          <p class="lead hero-role" data-profile="role"></p>
           <div class="hero-actions">
             <a class="btn btn-primary" id="cta-cv" href="#" download>
-              <svg width="18" height="18"><use href="#icon-download"/></svg> Download CV
+              <svg width="18" height="18" aria-hidden="true"><use href="#icon-download"/></svg> Download CV
             </a>
             <a class="btn btn-ghost" id="cta-github" href="#" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18"><use href="#icon-github"/></svg> GitHub
+              <svg width="18" height="18" aria-hidden="true"><use href="#icon-github"/></svg> GitHub
             </a>
             <a class="btn btn-ghost" id="cta-email" href="#">
-              <svg width="18" height="18"><use href="#icon-mail"/></svg> Email
+              <svg width="18" height="18" aria-hidden="true"><use href="#icon-mail"/></svg> Email
             </a>
           </div>
         </div>
-        <div class="hero-portrait">
-          <img src="img/alejandro.png" alt="Portrait of Alejandro Barea Moreno" width="640" height="640">
+        <figure class="hero-portrait">
+          <img src="img/alejandro.png" alt="Portrait of Alejandro Barea Moreno" width="640" height="640" fetchpriority="high">
+          <figcaption class="hero-caption" data-profile="eyebrow"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ RESEARCH ════════════════════════ (data/profile.json)
+         The research statement, the bio and the interests. -->
+    <section class="research" aria-label="Research">
+      <div class="container">
+        <p class="statement" data-profile="statement"></p>
+        <div class="research-grid">
+          <p class="hero-bio" id="hero-bio"></p>
+          <ul class="hero-tags" id="hero-tags" aria-label="Research interests"></ul>
         </div>
-      </div>
-    </section>
-
-    <!-- ════════════════════════ EDUCATION ════════════════════════ (data/education.json) -->
-    <section class="section" id="education">
-      <div class="container">
-        <h2 class="section-title"><span class="section-num">01</span>Education</h2>
-        <div data-entries="education"></div>
-      </div>
-    </section>
-
-    <!-- ════════════════════════ EXPERIENCE ════════════════════════ (data/experience.json) -->
-    <section class="section section-alt" id="experience">
-      <div class="container">
-        <h2 class="section-title"><span class="section-num">02</span>Experience</h2>
-        <div data-entries="experience"></div>
-      </div>
-    </section>
-
-    <!-- ════════════════════════ TEACHING ════════════════════════ (data/teaching.json) -->
-    <section class="section" id="teaching">
-      <div class="container">
-        <h2 class="section-title"><span class="section-num">03</span>Teaching</h2>
-        <div class="teach-list" data-teaching></div>
       </div>
     </section>
 
     <!-- ════════════════════════ PUBLICATIONS ════════════════════════ (data/publications.json)
-         Generated by the CV Manager app — articles, talks and posters. -->
-    <section class="section section-alt" id="publications">
+         Generated by the CV Manager app: articles, talks and posters. -->
+    <section class="section section-pubs" id="publications">
       <div class="container">
-        <h2 class="section-title"><span class="section-num">04</span>Publications</h2>
-        <h3 class="subheading">Journal Articles</h3>
-        <div data-articles></div>
-        <h3 class="subheading subheading-2">Talks &amp; Posters</h3>
-        <div data-talks></div>
+        <h2 class="section-title">Publications</h2>
+        <div class="pubs-grid">
+          <div class="pubs-articles">
+            <h3 class="subheading">Journal Articles</h3>
+            <div data-articles></div>
+          </div>
+          <div class="pubs-talks sheet">
+            <h3 class="subheading">Talks &amp; Posters</h3>
+            <div data-talks></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ════════════════════════ SCHOOLS & COURSES ════════════════════════ (data/schools.json) -->
-    <section class="section" id="schools">
+    <!-- ════════════════════════ JOURNEY ════════════════════════ (data/journey.json)
+         Map outlines come from data/journey-map.json (see tools/make-map.cjs). -->
+    <section class="section section-alt" id="journey">
       <div class="container">
-        <h2 class="section-title"><span class="section-num">05</span>Schools &amp; Courses</h2>
-        <div data-schools></div>
+        <h2 class="section-title">Journey</h2>
+        <div class="journey" data-journey></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ AWARDS ════════════════════════ (data/awards.json) -->
-    <section class="section section-alt" id="awards">
+    <!-- ════════════════ EDUCATION · EXPERIENCE · TEACHING ════════════════
+         (data/education.json, data/experience.json, data/teaching.json)
+         One section in three ruled blocks; each keeps its own id for the nav. -->
+    <section class="section section-record">
       <div class="container">
-        <h2 class="section-title"><span class="section-num">06</span>Grants &amp; Awards</h2>
-        <div data-awards></div>
+        <div class="record-block" id="education">
+          <h2 class="section-title">Education</h2>
+          <div class="record-rows" data-entries="education"></div>
+        </div>
+        <div class="record-block" id="experience">
+          <h2 class="section-title">Experience</h2>
+          <div class="record-rows" data-entries="experience"></div>
+        </div>
+        <div class="record-block" id="teaching">
+          <h2 class="section-title">Teaching</h2>
+          <div class="record-rows teach-list" data-teaching></div>
+        </div>
       </div>
     </section>
 
     <!-- ════════════════════════ PROJECTS ════════════════════════ (data/projects.json) -->
-    <section class="section" id="projects">
+    <section class="section section-projects" id="projects">
       <div class="container">
-        <h2 class="section-title"><span class="section-num">07</span>Projects</h2>
+        <header class="section-head"><h2 class="section-title">Projects</h2></header>
         <div class="card-grid" data-cards="projects"></div>
       </div>
     </section>
 
-    <!-- ════════════════════════ CERTIFICATIONS ════════════════════════ (data/certifications.json) -->
-    <section class="section section-alt" id="certifications">
+    <!-- ════════════════ SCHOOLS & COURSES · GRANTS & AWARDS ════════════════
+         (data/schools.json, data/awards.json) Printed as two ledgers. -->
+    <section class="section section-ledgers">
       <div class="container">
-        <h2 class="section-title"><span class="section-num">08</span>Certifications</h2>
-        <div class="cert-grid" data-certs></div>
+        <div class="ledger-block sheet" id="schools">
+          <h2 class="section-title">Schools &amp; Courses</h2>
+          <div data-schools></div>
+        </div>
+        <div class="ledger-block sheet" id="awards">
+          <h2 class="section-title">Grants &amp; Awards</h2>
+          <div data-awards></div>
+        </div>
       </div>
     </section>
 
-    <!-- ════════════════════════ HOBBIES ════════════════════════ (data/hobbies.json) -->
-    <section class="section" id="hobbies">
-      <div class="container">
-        <h2 class="section-title"><span class="section-num">09</span>Hobbies</h2>
-        <div class="card-grid card-grid-2" data-cards="hobbies"></div>
+    <!-- ════════════════ CERTIFICATIONS · HOBBIES ════════════════
+         (data/certifications.json, data/hobbies.json) -->
+    <section class="section section-extras">
+      <div class="container extras-grid">
+        <div class="extras-certs" id="certifications">
+          <h2 class="section-title">Certifications</h2>
+          <div class="cert-list" data-certs></div>
+        </div>
+        <div class="extras-hobbies" id="hobbies">
+          <h2 class="section-title">Hobbies</h2>
+          <div class="card-grid card-grid-2" data-cards="hobbies"></div>
+        </div>
       </div>
     </section>
 
@@ -196,7 +217,7 @@
   <!-- ════════════════════════ CONTACT / FOOTER ════════════════════════ -->
   <footer class="site-footer" id="contact">
     <div class="container">
-      <h2 class="section-title"><span class="section-num">10</span>Contact</h2>
+      <h2 class="section-title">Contact</h2>
       <ul class="contact-list" id="contact-list"></ul>
       <p class="colophon">© <span id="year">2026</span> <span data-profile="name">Alejandro Barea Moreno</span> · Plain HTML &amp; CSS, no trackers.</p>
     </div>
